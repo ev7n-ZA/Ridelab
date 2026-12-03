@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="RideLab cycling training companion">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>RideLab — Cycling Training</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#293950;--muted:#9aabc1;--text:#f3f7fc;--lime:#c6f36a;--cyan:#67d9e8;--orange:#ffb86b;--red:#ff7d83}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101b2b 65%,#0b1220);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{padding:24px 20px 16px;max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:22px;font-weight:850;letter-spacing:.5px}.brand span{color:var(--lime)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted)}
+main{max-width:850px;margin:auto;padding:0 16px}.screen{display:none}.screen.active{display:block}
+h1{font-size:28px;line-height:1.1;margin:8px 0 6px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 5px}
+.sub{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:linear-gradient(145deg,var(--panel),#111b2b);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0002}
+.metric{font-size:28px;font-weight:800;letter-spacing:-1px;margin-top:3px}.unit{font-size:12px;color:var(--muted);font-weight:500}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#26364b;color:var(--cyan);font-size:11px;font-weight:700}
+.accent{color:var(--lime)}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress{height:8px;background:#26364b;border-radius:9px;overflow:hidden;margin:10px 0 5px}.progress i{display:block;height:100%;background:var(--lime);border-radius:9px}
+button,.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--lime);color:#101827;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:#26364b;color:var(--text);border:1px solid #354962}button.danger{background:#462b35;color:#ffc2c5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1726f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}
+nav button{background:transparent;color:var(--muted);padding:7px 12px;min-width:62px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.active{color:var(--lime)}nav b{font-size:18px;font-weight:500}
+.session{padding:13px 0;border-top:1px solid var(--line)}.session:first-of-type{border-top:0}
+.session p{margin:4px 0;color:var(--muted);font-size:13px}
+form{display:grid;gap:11px}label{font-size:12px;color:var(--muted);display:grid;gap:5px}
+input,select,textarea{width:100%;border:1px solid #354962;background:#0d1726;color:var(--text);border-radius:10px;padding:12px;font:inherit}
+input:focus,select:focus{outline:2px solid var(--cyan);border-color:transparent}
+.zone{display:grid;grid-template-columns:48px 1fr 95px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.zone:last-child{border:0}.bar{height:7px;background:#27374b;border-radius:8px;overflow:hidden}.bar i{height:100%;display:block;background:var(--cyan)}
+.small{font-size:12px;color:var(--muted)}.empty{text-align:center;padding:24px 8px;color:var(--muted)}
+footer{color:#73849b;font-size:11px;text-align:center;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">RIDE<span>LAB</span></div><div class="eyebrow">Train smart. Ride strong.</div></div><span class="pill">CTCT · SUB 4</span></header>
+<main>
+<section id="dashboard" class="screen active">
+<div class="eyebrow">Your training hub</div><h1>Build your best ride.</h1><p class="sub">A practical training companion for your Cape Town Cycle Tour goal.</p>
+<div class="grid">
+<div class="card"><div class="label">Current FTP</div><div class="metric" id="dashFtp">180<span class="unit"> W</span></div><div class="small">Training zones based on FTP</div></div>
+<div class="card"><div class="label">Rides logged</div><div class="metric" id="dashRides">0</div><div class="small">Your ride history</div></div>
+<div class="card"><div class="label">This week</div><div class="metric" id="dashHours">0.0<span class="unit"> h</span></div><div class="small">Target: 6–8 hours</div></div>
+<div class="card"><div class="label">Gym sessions</div><div class="metric" id="dashGym">0</div><div class="small">Target: 1 per week</div></div>
+</div>
+<div class="card"><div class="row"><h2>This week's focus</h2><span class="pill">4 rides + 1 gym</span></div>
+<div class="session"><div class="row"><b>1 · Endurance</b><span class="small">75–90 min</span></div><p>Steady Zone 2. Keep it conversational and smooth.</p></div>
+<div class="session"><div class="row"><b>2 · Quality intervals</b><span class="small">60–75 min</span></div><p>Warm up, then 4 × 5 min at 95–105% FTP with 5 min easy between. Controlled, not all-out.</p></div>
+<div class="session"><div class="row"><b>3 · Easy endurance</b><span class="small">60 min</span></div><p>Zone 1–2 recovery spin. Finish feeling fresher than you started.</p></div>
+<div class="session"><div class="row"><b>4 · Long ride</b><span class="small">2–3 hours</span></div><p>Mostly Zone 2. Practise fuelling early and consistently; avoid turning every climb into a test.</p></div>
+<div class="session"><div class="row"><b>Gym · Strength support</b><span class="small">35–45 min</span></div><p>Moderate leg strength, core and mobility. Leave a few reps in reserve.</p></div>
+<p class="small">Adjust the week around fatigue, work and weather. Avoid stacking hard days.</p></div>
+<div class="card"><h2>Quick start</h2><p class="small">Log a ride after training to build your history and see weekly volume.</p><button onclick="show('log')">＋ Log a ride</button></div>
+</section>
+
+<section id="plan" class="screen">
+<div class="eyebrow">Training structure</div><h1>Your weekly plan</h1><p class="sub">Designed around four rides, 6–8 hours on the bike and one gym session.</p>
+<div class="card"><h2>Weekly rhythm</h2>
+<div class="session"><div class="row"><b>Monday · Rest / mobility</b><span class="pill">Recovery</span></div><p>Rest or 10 minutes easy mobility.</p></div>
+<div class="session"><div class="row"><b>Tuesday · Threshold development</b><span class="small">60–75 min</span></div><p>4 × 5 min at 95–105% FTP (171–189 W at 180 FTP), 5 min easy recovery. Build gradually.</p></div>
+<div class="session"><div class="row"><b>Wednesday · Gym</b><span class="small">35–45 min</span></div><p>Leg press or squat pattern, hip hinge, calf raises, core. Moderate loads, excellent technique.</p></div>
+<div class="session"><div class="row"><b>Thursday · Endurance</b><span class="small">75–90 min</span></div><p>Zone 2 (100–135 W at 180 FTP). Smooth cadence, relaxed upper body.</p></div>
+<div class="session"><div class="row"><b>Friday · Rest</b><span class="pill">Recovery</span></div><p>Rest, walk or gentle mobility.</p></div>
+<div class="session"><div class="row"><b>Saturday · Tempo / surges</b><span class="small">60–75 min</span></div><p>Start with 3 × 8 min at 80–90% FTP (144–162 W). Later progress to short controlled surges with easy recovery.</p></div>
+<div class="session"><div class="row"><b>Sunday · Long endurance</b><span class="small">2–3 hours</span></div><p>Zone 2 with sustainable climbing. Practise fuelling at roughly 60–90 g carbohydrate/hour as tolerated.</p></div>
+</div>
+<div class="card"><h2>Training principles</h2><ul class="small"><li>Progress duration or interval load gradually, not both at once.</li><li>Every 3–4 weeks, reduce volume for recovery.</li><li>For your fade after 60–90 minutes, prioritise long Zone 2 rides, pacing and fuelling.</li><li>Do not chase intensity when fatigue is high; consistency wins.</li></ul></div>
+</section>
+
+<section id="log" class="screen">
+<div class="eyebrow">Training diary</div><h1>Log your ride</h1><p class="sub">Your entries are saved on this device.</p>
+<div class="card"><form id="rideForm">
+<label>Date<input id="rideDate" type="date" required></label>
+<label>Session type<select id="rideType"><option>Endurance</option><option>Intervals</option><option>Tempo</option><option>Race / group ride</option><option>Recovery</option><option>Gym</option><option>Other</option></select></label>
+<div class="grid"><label>Duration (minutes)<input id="duration" type="number" min="1" max="1000" placeholder="90" required></label><label>Distance (km)<input id="distance" type="number" min="0" step=".1" placeholder="45"></label></div>
+<div class="grid"><label>Average power (W)<input id="power" type="number" min="0" placeholder="135"></label><label>Average heart rate<input id="hr" type="number" min="0" placeholder="145"></label></div>
+<label>How did it feel?<select id="feel"><option>Good</option><option>Controlled</option><option>Hard</option><option>Very hard</option><option>Fatigued</option></select></label>
+<label>Notes<textarea id="notes" rows="3" placeholder="Legs, breathing, fuelling, conditions..."></textarea></label>
+<button type="submit">Save session</button>
+</form></div>
+<div class="card"><div class="row"><h2>Recent sessions</h2><button class="secondary" onclick="exportData()">Export CSV</button></div><div id="rideList" class="empty">No sessions logged yet.</div></div>
+</section>
+
+<section id="progress" class="screen">
+<div class="eyebrow">Your numbers</div><h1>Progress & power</h1><p class="sub">Track consistency and keep your training zones current.</p>
+<div class="card"><div class="row"><h2>Power zones</h2><span class="pill" id="zoneFtp">FTP 180 W</span></div><div id="zones"></div><p class="small">Coggan-style seven-zone estimates. Use the same FTP setting across your devices where possible.</p></div>
+<div class="card"><h2>Training history</h2><div class="grid"><div><div class="label">Total distance</div><div class="metric" id="totalKm">0<span class="unit"> km</span></div></div><div><div class="label">Total time</div><div class="metric" id="totalTime">0<span class="unit"> h</span></div></div></div><div id="history" class="small" style="margin-top:14px">Log your first session to see progress.</div></div>
+</section>
+
+<section id="settings" class="screen">
+<div class="eyebrow">Personal setup</div><h1>Settings</h1><p class="sub">Keep your training targets aligned with your current fitness.</p>
+<div class="card"><form id="settingsForm"><label>Functional Threshold Power (watts)<input id="ftpInput" type="number" min="50" max="600" required></label><label>Weekly riding target (hours)<select id="targetHours"><option value="6">6 hours</option><option value="7" selected>7 hours</option><option value="8">8 hours</option></select></label><button type="submit">Save settings</button></form></div>
+<div class="card"><h2>Data & privacy</h2><p class="small">RideLab currently stores your training log in this browser on this device. It does not upload your rides to a server or sync automatically between devices. Export CSV regularly to keep a backup.</p><button class="secondary" onclick="exportData()">Export my data</button> <button class="danger" onclick="clearData()">Delete all ride data</button></div>
+<div class="card"><h2>Next development steps</h2><p class="small">This first version is a working offline-ready training diary. Garmin / Strava sync, cloud backup, notifications and automatic training-plan adaptation need separate integrations.</p></div>
+</section>
+<footer>RIDELAB · Built for consistent training, not empty miles.</footer>
+</main>
+<nav>
+<button class="active" data-screen="dashboard" onclick="show('dashboard')"><b>⌂</b>Home</button>
+<button data-screen="plan" onclick="show('plan')"><b>▤</b>Plan</button>
+<button data-screen="log" onclick="show('log')"><b>＋</b>Log</button>
+<button data-screen="progress" onclick="show('progress')"><b>↗</b>Progress</button>
+<button data-screen="settings" onclick="show('settings')"><b>⚙</b>Settings</button>
+</nav>
+<script>
+const KEY='ridelab_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"ftp":180,"targetHours":7,"rides":[]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function show(name){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===name));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));window.scrollTo(0,0)}
+function zoneData(ftp){return [
+['Z1','Active recovery',0,0.55],['Z2','Endurance',0.56,0.75],['Z3','Tempo',0.76,0.90],['Z4','Threshold',0.91,1.05],['Z5','VO₂ max',1.06,1.20],['Z6','Anaerobic',1.21,1.50],['Z7','Neuromuscular',1.51,null]
+]}
+function zoneRange(z,ftp){let lo=z[2]===0?0:Math.ceil(ftp*z[2]);let hi=z[3]===null?'Max':Math.floor(ftp*z[3]);return `${lo}–${hi==='Max'?'∞':hi} W`}
+function render(){
+$('dashFtp').innerHTML=state.ftp+'<span class="unit"> W</span>';$('zoneFtp').textContent='FTP '+state.ftp+' W';
+$('dashRides').textContent=state.rides.filter(r=>r.type!=='Gym').length;
+const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
+const week=state.rides.filter(r=>new Date(r.date+'T12:00:00')>=start);
+const mins=week.reduce((a,r)=>a+(+r.duration||0),0),gym=week.filter(r=>r.type==='Gym').length;
+$('dashHours').innerHTML=(mins/60).toFixed(1)+'<span class="unit"> h</span>';$('dashGym').textContent=gym;
+$('zones').innerHTML=zoneData(state.ftp).map(z=>`<div class="zone"><b>${z[0]}</b><div><b>${z[1]}</b><div class="bar"><i style="width:${Math.max(4,(z[3]||1.7)*55)}%"></i></div></div><span>${zoneRange(z,state.ftp)}</span></div>`).join('');
+const total=state.rides.reduce((a,r)=>a+(+r.duration||0),0),km=state.rides.reduce((a,r)=>a+(+r.distance||0),0);
+$('totalKm').innerHTML=km.toFixed(1)+'<span class="unit"> km</span>';$('totalTime').innerHTML=(total/60).toFixed(1)+'<span class="unit"> h</span>';
+$('rideList').innerHTML=state.rides.length?state.rides.slice().reverse().slice(0,8).map(r=>`<div class="session"><div class="row"><b>${esc(r.type)} · ${esc(r.date)}</b><span class="pill">${r.duration} min</span></div><p>${r.distance||0} km · ${r.power?r.power+' W avg · ':''}${esc(r.feel||'')}</p>${r.notes?`<div class="small">${esc(r.notes)}</div>`:''}</div>`).join(''):'<div class="empty">No sessions logged yet.</div>';
+$('history').textContent=state.rides.length?`${state.rides.length} sessions recorded · ${state.rides.filter(r=>r.type==='Gym').length} gym sessions`:'Log your first session to see progress.';
+$('ftpInput').value=state.ftp;$('targetHours').value=state.targetHours;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('rideDate').value=new Date().toISOString().slice(0,10);
+$('rideForm').addEventListener('submit',e=>{e.preventDefault();state.rides.push({date:$('rideDate').value,type:$('rideType').value,duration:+$('duration').value,distance:+$('distance').value||0,power:+$('power').value||0,hr:+$('hr').value||0,feel:$('feel').value,notes:$('notes').value});save();e.target.reset();$('rideDate').value=new Date().toISOString().slice(0,10);alert('Session saved on this device.');});
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();state.ftp=+$('ftpInput').value;state.targetHours=+$('targetHours').value;save();alert('Settings saved.');});
+function exportData(){let rows=[['Date','Type','Duration min','Distance km','Avg power W','Avg HR','Feel','Notes'],...state.rides.map(r=>[r.date,r.type,r.duration,r.distance,r.power,r.hr,r.feel,r.notes])];let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ridelab-training-log.csv';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('Delete all saved RideLab sessions from this device?')){state.rides=[];save()}}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body></html>
